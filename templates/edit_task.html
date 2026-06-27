@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Task{% endblock %}
+{% block page_title %}Edit Task{% endblock %}
+
+{% block content %}
+<div class="glass-card form-card p-4 p-md-5 mx-auto rounded-4" style="max-width: 600px;">
+    <form action="{{ url_for('edit_task', id=task.id) }}" method="POST">
+        <div class="mb-4">
+            <label for="title" class="form-label text-white fw-semibold">Task Title <span class="text-danger">*</span></label>
+            <input type="text" class="form-control form-control-lg custom-input" id="title" name="title" value="{{ task.title }}" required>
+        </div>
+        <div class="mb-4">
+            <label for="description" class="form-label text-white fw-semibold">Description (Optional)</label>
+            <textarea class="form-control custom-input" id="description" name="description" rows="4">{{ task.description }}</textarea>
+        </div>
+        <div class="mb-5">
+            <label for="status" class="form-label text-white fw-semibold">Status</label>
+            <select class="form-select form-select-lg custom-select" id="status" name="status">
+                <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </div>
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-primary btn-lg flex-grow-1 rounded-pill fw-bold shadow-sm">Update Task</button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-lg flex-grow-1 rounded-pill">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
